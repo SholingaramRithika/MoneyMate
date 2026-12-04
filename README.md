@@ -124,6 +124,4 @@ The IndexedDB database keeps the name `smartspend-db` so that data from the earl
 when the app updates. The schema is at version 2 (adds `accounts` and `recurring`). The upgrade path is covered
 by a test.
 
-## Licence
 
-Add your licence here before publishing.
