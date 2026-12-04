@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="MoneyMate — Your money. Your clarity. Your control. Track spending, budgets, analytics and savings goals in one place." />
+    <meta name="theme-color" content="#087f5b" />
+    <title>MoneyMate</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong palette.
+      (function () {
+        try {
+          var t = localStorage.getItem('smartspend-theme');
+          var dark = t === 'dark' || ((!t || t === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

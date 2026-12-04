@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MoneyMate brand colours. Used by the theme before the web layer paints, and by the Material components. -->
+    <color name="colorPrimary">#087F5B</color>
+    <color name="colorPrimaryDark">#064E3B</color>
+    <color name="colorAccent">#FF9F43</color>
+</resources>

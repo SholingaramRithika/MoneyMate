@@ -1,0 +1,320 @@
+{
+  "_about": "Shared test cases for the notification parser. The TypeScript reference (src/native/upiParser.ts) and the Kotlin parser (UpiNotificationParser.kt) must both satisfy every case. These are SYNTHETIC wording written for testing. They are not copies of real notifications from any app, and they do not prove that any app's real format is supported.",
+  "cases": [
+    {
+      "name": "debit with merchant and reference",
+      "title": "Payment successful",
+      "text": "You paid ₹450.00 to Swiggy on 05 Dec 2026 via UPI. Ref 412345678901",
+      "postedAt": "2026-12-05T13:10:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "expense",
+        "amount": 450,
+        "merchant": "Swiggy",
+        "reference": "412345678901",
+        "date": "2026-12-05"
+      }
+    },
+    {
+      "name": "sent to person",
+      "title": "Money sent",
+      "text": "Rs 1,250 sent to Ravi Kumar using UPI. UTR 30298127463",
+      "postedAt": "2026-12-04T09:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "expense",
+        "amount": 1250,
+        "merchant": "Ravi Kumar",
+        "reference": "30298127463"
+      }
+    },
+    {
+      "name": "credit received",
+      "title": "Money received",
+      "text": "You received ₹5,000 from Priya Sharma. Ref 99887766",
+      "postedAt": "2026-12-03T18:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "income",
+        "amount": 5000,
+        "merchant": "Priya Sharma",
+        "reference": "99887766"
+      }
+    },
+    {
+      "name": "refund credited",
+      "title": "Refund credited",
+      "text": "Refund of ₹399 credited to your account ending 4321 for order at Amazon. Ref 77553311",
+      "postedAt": "2026-12-02T10:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "refund",
+        "amount": 399,
+        "reference": "77553311",
+        "accountHint": "4321"
+      }
+    },
+    {
+      "name": "bank debit with account hint and time",
+      "title": "Debit alert",
+      "text": "INR 2,300.50 debited from a/c XX1234 on 03-12-2026 at 14:45 to Electricity Board.",
+      "postedAt": "2026-12-03T14:50:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "expense",
+        "amount": 2300.5,
+        "accountHint": "1234",
+        "date": "2026-12-03",
+        "time": "14:45"
+      }
+    },
+    {
+      "name": "failed payment is rejected",
+      "title": "Payment failed",
+      "text": "Your payment of ₹800 to Netflix failed. No money was deducted.",
+      "postedAt": "2026-12-02T20:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "failed_or_declined"
+      }
+    },
+    {
+      "name": "pending payment is rejected",
+      "title": "Payment pending",
+      "text": "Payment of ₹600 to Zomato is pending. Ref 1122334455",
+      "postedAt": "2026-12-02T20:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "pending"
+      }
+    },
+    {
+      "name": "OTP message is rejected and never stored",
+      "title": "OTP",
+      "text": "Your OTP is 448812 to pay ₹900. Do not share it with anyone.",
+      "postedAt": "2026-12-02T20:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "sensitive_or_otp"
+      }
+    },
+    {
+      "name": "promotional message is rejected",
+      "title": "Offer",
+      "text": "Get 10% cashback offer on your next payment of ₹500. Limited time.",
+      "postedAt": "2026-12-02T20:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "promotional"
+      }
+    },
+    {
+      "name": "payment request is rejected",
+      "title": "Request",
+      "text": "Ananya requests you to pay ₹300 for dinner.",
+      "postedAt": "2026-12-02T20:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "payment_request"
+      }
+    },
+    {
+      "name": "no amount is rejected",
+      "title": "Payment update",
+      "text": "You paid Swiggy. Check the app for details.",
+      "postedAt": "2026-12-02T20:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "no_amount"
+      }
+    },
+    {
+      "name": "unrelated personal message with amount is rejected",
+      "title": "Mum",
+      "text": "Can you bring ₹200 for the milk on your way home?",
+      "postedAt": "2026-12-02T20:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "not_completed"
+      }
+    },
+    {
+      "name": "ambiguous debit and credit wording is rejected",
+      "title": "Update",
+      "text": "₹100 paid and ₹100 received from Asha.",
+      "postedAt": "2026-12-02T20:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "no_direction"
+      }
+    },
+    {
+      "name": "Google Pay debit with transaction ID",
+      "title": "Payment successful",
+      "text": "Paid ₹1,250.00 to Blinkit on 04 Dec 2026. Transaction ID: 412987654321",
+      "postedAt": "2026-12-04T19:45:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "expense",
+        "amount": 1250,
+        "merchant": "Blinkit",
+        "date": "2026-12-04",
+        "reference": "412987654321",
+        "time": "19:45",
+        "fingerprint": "expense|1250.00|2026-12-04|blinkit|412987654321"
+      }
+    },
+    {
+      "name": "PhonePe payment wording with outcome word",
+      "title": "Payment successful",
+      "text": "Payment of ₹450.00 to Swiggy successful. UPI ref 412345678901",
+      "postedAt": "2026-12-05T13:10:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "expense",
+        "amount": 450,
+        "merchant": "Swiggy",
+        "date": "2026-12-05",
+        "reference": "412345678901",
+        "fingerprint": "expense|450.00|2026-12-05|swiggy|412345678901"
+      }
+    },
+    {
+      "name": "BHIM debit with Rs. amount and Ref No",
+      "title": "BHIM UPI",
+      "text": "Rs. 1,000.00 paid to Ravi Kumar. UPI Ref No 987654321098",
+      "postedAt": "2026-12-03T11:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "expense",
+        "amount": 1000,
+        "merchant": "Ravi Kumar",
+        "date": "2026-12-03",
+        "reference": "987654321098",
+        "fingerprint": "expense|1000.00|2026-12-03|ravikumar|987654321098"
+      }
+    },
+    {
+      "name": "Paytm credit received from a person",
+      "title": "Money received",
+      "text": "₹5,000 received from Ravi Sharma via Paytm. Ref 556677889900",
+      "postedAt": "2026-12-02T16:30:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "income",
+        "amount": 5000,
+        "merchant": "Ravi Sharma",
+        "date": "2026-12-02",
+        "reference": "556677889900",
+        "fingerprint": "income|5000.00|2026-12-02|ravisharma|556677889900"
+      }
+    },
+    {
+      "name": "Google Pay: a person sent you money is income",
+      "title": "Ravi sent you money",
+      "text": "Ravi sent you ₹750 on 04 Dec 2026. UPI Ref 778899001122",
+      "postedAt": "2026-12-04T09:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "income",
+        "amount": 750,
+        "merchant": "",
+        "date": "2026-12-04",
+        "reference": "778899001122",
+        "fingerprint": "income|750.00|2026-12-04|unknownpayee|778899001122"
+      }
+    },
+    {
+      "name": "PhonePe: a person paid you is income",
+      "title": "PhonePe",
+      "text": "Ravi paid you ₹300 via UPI on 03 Dec 2026",
+      "postedAt": "2026-12-03T18:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "income",
+        "amount": 300,
+        "merchant": "",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "name": "Bank debit: account ending and payee after 'to'",
+      "title": "HDFC Bank",
+      "text": "Rs.2,500.00 debited from A/c XX1234 on 05-12-2026 to Amazon. UPI Ref 445566778899",
+      "postedAt": "2026-12-05T09:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "expense",
+        "amount": 2500,
+        "merchant": "Amazon",
+        "date": "2026-12-05",
+        "accountHint": "1234",
+        "reference": "445566778899",
+        "fingerprint": "expense|2500.00|2026-12-05|amazon|445566778899"
+      }
+    },
+    {
+      "name": "Bank credit to your account has no payee",
+      "title": "ICICI Bank",
+      "text": "Rs 12,000.00 credited to your bank account XX5678 on 03 Dec 2026. NEFT salary.",
+      "postedAt": "2026-12-03T10:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "income",
+        "amount": 12000,
+        "merchant": "",
+        "date": "2026-12-03",
+        "accountHint": "5678"
+      }
+    },
+    {
+      "name": "Refund names its merchant, not the bank",
+      "title": "Refund processed",
+      "text": "₹450 refunded from Swiggy to your bank account. Ref 123456789012",
+      "postedAt": "2026-12-04T10:20:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "refund",
+        "amount": 450,
+        "merchant": "Swiggy",
+        "date": "2026-12-04",
+        "reference": "123456789012",
+        "fingerprint": "refund|450.00|2026-12-04|swiggy|123456789012"
+      }
+    },
+    {
+      "name": "12-hour time from the message is used",
+      "title": "Payment successful",
+      "text": "Paid ₹199 to Netflix on 04 Dec 2026 at 07:45 PM.",
+      "postedAt": "2026-12-04T08:00:00",
+      "expect": {
+        "verdict": "candidate",
+        "type": "expense",
+        "amount": 199,
+        "merchant": "Netflix",
+        "date": "2026-12-04",
+        "time": "19:45"
+      }
+    },
+    {
+      "name": "payment request phrased as 'wants to pay you'",
+      "title": "Payment request",
+      "text": "Ravi wants to pay you ₹500 via UPI. Accept or decline in the app.",
+      "postedAt": "2026-12-04T12:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "payment_request"
+      }
+    },
+    {
+      "name": "paid and paid-you in one message is ambiguous",
+      "title": "Payments",
+      "text": "You paid ₹200 to Ravi. Ravi paid you ₹50.",
+      "postedAt": "2026-12-04T12:00:00",
+      "expect": {
+        "verdict": "rejected",
+        "reason": "no_direction"
+      }
+    }
+  ]
+}

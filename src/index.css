@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: the `dark` class on <html> is set by ThemeContext. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * MoneyMate · Emerald Luxury design system
+ * ----------------------------------------
+ * Every colour, radius, shadow and gradient used by the app comes from the tokens below.
+ * Change a value here and it changes everywhere. Component code never hard-codes a brand colour.
+ *
+ *   Emerald  : primary identity and actions          (--accent, --accent-strong)
+ *   Champagne: highlights, premium accents, badges   (--gold, --gold-text, --gold-soft)
+ *   Charcoal : dark-mode base surfaces               (--canvas in dark)
+ *
+ * Text colours are chosen for WCAG AA contrast on their own surface in both themes.
+ */
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-fg: var(--accent-fg);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-tangerine: var(--gold);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-gold-soft: var(--gold-soft);
+  --color-danger-fg: var(--danger-fg);
+
+  --radius-card: 1.25rem;
+  --radius-hero: 1.75rem;
+
+  --shadow-card: var(--card-shadow);
+  --shadow-elevated: var(--elevated-shadow);
+  --shadow-glow: var(--glow-shadow);
+
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-sheet-up: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Light theme (default): ivory canvas, white glass, deep emerald, champagne gold ---------- */
+:root {
+  color-scheme: light;
+  --canvas: #f5f8f6;
+  --canvas-glow:
+    radial-gradient(1000px 520px at 100% -12%, rgba(10, 122, 87, 0.09), transparent 62%),
+    radial-gradient(760px 460px at -8% 108%, rgba(201, 169, 110, 0.12), transparent 60%);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --surface-2: #eef4f0;
+  --line: #dbe6df;
+  --line-strong: #c0d3c8;
+  --fg: #0b1d17;
+  --fg-muted: #51655c;
+  --accent: #0a7a57;
+  --accent-strong: #053d2d;
+  --accent-fg: #ffffff;
+  --gold: #c9a96e;
+  --gold-text: #7d5c1e;
+  --gold-soft: rgba(201, 169, 110, 0.16);
+  --tangerine: #c9a96e;
+  --success: #0c7d55;
+  --danger: #c2255c;
+  --warning: #b35c12;
+
+  --gradient-emerald: linear-gradient(135deg, #053d2d 0%, #0a6b4d 52%, #0f9470 100%);
+  --gradient-action: linear-gradient(135deg, #0a7a57 0%, #0c8f67 100%);
+  --danger-fg: #ffffff;
+  --gradient-emerald-soft: linear-gradient(135deg, rgba(10, 122, 87, 0.14), rgba(10, 122, 87, 0.02));
+  --gradient-gold: linear-gradient(135deg, #e9d7a7 0%, #c9a96e 48%, #9c7a3a 100%);
+  --gradient-gold-text: linear-gradient(135deg, #8a6524 0%, #7d5c1e 60%, #6b4f18 100%);
+  --gradient-gold-line: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.75), transparent);
+
+  --card-shadow: 0 1px 2px rgba(5, 61, 45, 0.04), 0 18px 40px -26px rgba(5, 61, 45, 0.28);
+  --elevated-shadow: 0 2px 4px rgba(5, 61, 45, 0.06), 0 32px 64px -28px rgba(5, 61, 45, 0.4);
+  --glow-shadow: 0 14px 34px -12px rgba(10, 122, 87, 0.55);
+  --hero-text-muted: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Dark theme: charcoal-emerald base, emerald light, champagne gold highlights ---------- */
+.dark {
+  color-scheme: dark;
+  --canvas: #0a1210;
+  --canvas-glow:
+    radial-gradient(900px 500px at 92% -12%, rgba(52, 207, 154, 0.09), transparent 62%),
+    radial-gradient(700px 480px at -10% 110%, rgba(201, 169, 110, 0.07), transparent 60%);
+  --surface: rgba(20, 31, 27, 0.66);
+  --surface-solid: #142019;
+  --surface-2: rgba(29, 44, 38, 0.62);
+  --line: rgba(190, 220, 205, 0.10);
+  --line-strong: rgba(190, 220, 205, 0.22);
+  --fg: #eef6f2;
+  --fg-muted: #9bb3a8;
+  --accent: #3fcf9a;
+  --accent-strong: #12a377;
+  --accent-fg: #04170f;
+  --gold: #e2c27e;
+  --gold-text: #e2c27e;
+  --gold-soft: rgba(226, 194, 126, 0.12);
+  --tangerine: #e2c27e;
+  --success: #3fd39c;
+  --danger: #ff7a8a;
+  --warning: #f5b461;
+
+  --gradient-emerald: linear-gradient(135deg, #04261c 0%, #0a5a42 52%, #0d8a63 100%);
+  --gradient-action: linear-gradient(135deg, #3fcf9a 0%, #2bb987 100%);
+  --danger-fg: #2a0610;
+  --gradient-emerald-soft: linear-gradient(135deg, rgba(63, 207, 154, 0.12), rgba(63, 207, 154, 0.02));
+  --gradient-gold: linear-gradient(135deg, #f3e3b5 0%, #e2c27e 48%, #b8934f 100%);
+  --gradient-gold-text: linear-gradient(135deg, #f3e3b5 0%, #e2c27e 60%, #cfa864 100%);
+  --gradient-gold-line: linear-gradient(90deg, transparent, rgba(226, 194, 126, 0.6), transparent);
+
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 52px -30px rgba(0, 0, 0, 0.75);
+  --elevated-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  --glow-shadow: 0 14px 34px -12px rgba(63, 207, 154, 0.45);
+  --hero-text-muted: rgba(230, 246, 239, 0.78);
+}
+
+/* ---------- Reusable premium surfaces ---------- */
+@utility glass {
+  background-color: var(--surface);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+/* Opaque surface for floating controls that must stay readable over scrolling content (nav bar, menus, sheets). */
+@utility glass-solid {
+  background-color: var(--surface-solid);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+@utility emerald-gradient {
+  background-image: var(--gradient-emerald);
+}
+
+@utility action-gradient {
+  background-image: var(--gradient-action);
+}
+
+@utility emerald-soft {
+  background-image: var(--gradient-emerald-soft);
+}
+
+@utility text-gold-gradient {
+  background-image: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gold-line {
+  background-image: var(--gradient-gold-line);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--canvas);
+    background-image: var(--canvas-glow);
+    background-attachment: fixed;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+
+  /* Long words and amounts wrap inside their card instead of pushing the layout sideways. */
+  p, li, td, th, dd, dt {
+    overflow-wrap: anywhere;
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  [role="menuitemradio"],
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  input[type="date"],
+  input[type="time"] {
+    color-scheme: inherit;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sheet-up {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
